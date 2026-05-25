@@ -4,6 +4,7 @@ An advanced, high-fidelity AI-powered code review assistant and developer operat
 
 Built as a sleek, unified, ultra-premium Single Page Application served natively by a Python FastAPI backend, utilizing **Google Gemini 1.5 Flash** for lighting-fast principal-level engineering reviews.
 
+##Production Hosting (Google Cloud Run): Live, secure, and accessible at https://code-review-assistant-ao2vgn3yna-uc.a.run.app.
 ---
 
 ## 🚀 Key Features
