@@ -1,0 +1,16 @@
+.git/
+.gitignore
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.db/
+.env
+db.sqlite3
+*.log
+.gemini/
+.system_generated/
+click_feedback/
+code_review_assistant_demo*

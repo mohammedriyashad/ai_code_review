@@ -1,0 +1,30 @@
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Local environment and settings
+.env
+.env.*
+config.local.py
+
+# Logs and databases
+*.log
+.db/
+db.sqlite3
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Temporary verification assets
+.gemini/
+.system_generated/
+click_feedback/
+code_review_assistant_demo*

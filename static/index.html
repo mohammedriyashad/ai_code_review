@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Powered Code Review Assistant</title>
+    <!-- Premium Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Vanilla Custom Styling -->
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <!-- Premium Background Effects -->
+    <div class="bg-glow bg-glow-indigo"></div>
+    <div class="bg-glow bg-glow-teal"></div>
+    <div class="bg-grid"></div>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="app-sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-logo">
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                        <polyline points="2 17 12 22 22 17"></polyline>
+                        <polyline points="2 12 12 17 22 12"></polyline>
+                    </svg>
+                </div>
+                <div class="brand-info">
+                    <h2>ANTIGRAVITY</h2>
+                    <span>Code Reviewer</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <button class="nav-item active" id="btn-tab-dashboard">
+                    <svg viewBox="0 0 24 24" class="nav-icon" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="3" width="7" height="9" rx="1"></rect><rect x="14" y="3" width="7" height="5" rx="1"></rect><rect x="14" y="12" width="7" height="9" rx="1"></rect><rect x="3" y="16" width="7" height="5" rx="1"></rect></svg>
+                    Dashboard
+                </button>
+                <button class="nav-item" id="btn-tab-scanner">
+                    <svg viewBox="0 0 24 24" class="nav-icon" stroke="currentColor" stroke-width="2" fill="none"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    Code Reviewer
+                </button>
+                <button class="nav-item" id="btn-tab-sandbox">
+                    <svg viewBox="0 0 24 24" class="nav-icon" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                    Mock Sandbox
+                    <span class="badge badge-emerald">Demo</span>
+                </button>
+                <button class="nav-item" id="btn-tab-workspace" style="display: none;">
+                    <svg viewBox="0 0 24 24" class="nav-icon" stroke="currentColor" stroke-width="2" fill="none"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                    Active Review
+                </button>
+                <button class="nav-item" id="btn-tab-settings">
+                    <svg viewBox="0 0 24 24" class="nav-icon" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                    Settings
+                </button>
+            </nav>
+
+            <!-- Server Connection Stats -->
+            <div class="sidebar-status-box">
+                <div class="status-indicator">
+                    <span class="status-dot online"></span>
+                    <span class="status-text">FastAPI: Online</span>
+                </div>
+                <div class="status-gemini-key" id="sidebar-key-badge">
+                    <span class="status-dot offline"></span>
+                    <span class="status-text">Gemini: Offline</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Panel Content -->
+        <main class="app-main">
+            <!-- TAB 1: DASHBOARD OVERVIEW -->
+            <section class="tab-content active" id="tab-dashboard">
+                <div class="section-header">
+                    <h1>Operations Intelligence</h1>
+                    <p>Review metrics, code vulnerabilities, and system compliance stats.</p>
+                </div>
+
+                <!-- Empty State Dashboard -->
+                <div class="empty-dashboard" id="dashboard-empty-state">
+                    <div class="empty-icon-glow">
+                        <svg viewBox="0 0 24 24" width="48" height="48" stroke="currentColor" stroke-width="1.5" fill="none">
+                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                            <polyline points="7.5 4.21 12 6.81 16.5 4.21"></polyline>
+                            <polyline points="7.5 19.79 7.5 14.67 12 12.01 16.5 14.67 16.5 19.79"></polyline>
+                            <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                            <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                        </svg>
+                    </div>
+                    <h3>No Repositories Scanned Yet</h3>
+                    <p>Trigger a scan via the <strong>Code Reviewer</strong> tab or run a demo instantly in the <strong>Mock Sandbox</strong>!</p>
+                    <div class="empty-actions">
+                        <button class="btn btn-primary" onclick="appState.setActiveTab('sandbox')">Open Sandbox Mode</button>
+                        <button class="btn btn-secondary" onclick="appState.setActiveTab('scanner')">Run Custom Scan</button>
+                    </div>
+                </div>
+
+                <!-- Active Loaded Dashboard -->
+                <div class="active-dashboard" id="dashboard-active-state" style="display: none;">
+                    <div class="metrics-top-grid">
+                        <!-- Score Card -->
+                        <div class="metric-card card-health">
+                            <h3>Workspace Health</h3>
+                            <div class="gauge-container">
+                                <svg class="health-gauge" viewBox="0 0 36 36">
+                                    <path class="gauge-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                    <path class="gauge-fill" id="health-gauge-fill" stroke-dasharray="85, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                </svg>
+                                <div class="gauge-text">
+                                    <span id="txt-health-score">85</span>
+                                    <small>Score</small>
+                                </div>
+                            </div>
+                            <span class="card-status-badge info" id="txt-health-rating">Very Good</span>
+                        </div>
+
+                        <!-- Count Cards -->
+                        <div class="metric-card pointer-cursor" onclick="appState.setActiveTab('workspace')">
+                            <h3>Identified Vulnerabilities</h3>
+                            <div class="count-box">
+                                <span class="count-number txt-danger" id="txt-critical-count">3</span>
+                                <span class="count-label">Critical Risks</span>
+                            </div>
+                            <div class="count-sub-details">
+                                <span>Action required immediately</span>
+                            </div>
+                        </div>
+
+                        <div class="metric-card pointer-cursor" onclick="appState.setActiveTab('workspace')">
+                            <h3>Performance Stutters</h3>
+                            <div class="count-box">
+                                <span class="count-number txt-warning" id="txt-warning-count">2</span>
+                                <span class="count-label">Warnings</span>
+                            </div>
+                            <div class="count-sub-details">
+                                <span>Optimization recommended</span>
+                            </div>
+                        </div>
+
+                        <div class="metric-card pointer-cursor" onclick="appState.setActiveTab('workspace')">
+                            <h3>Refactoring & Quality</h3>
+                            <div class="count-box">
+                                <span class="count-number txt-info" id="txt-info-count">4</span>
+                                <span class="count-label">Hints</span>
+                            </div>
+                            <div class="count-sub-details">
+                                <span>Styling and standards</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category Breakdown -->
+                    <div class="dashboard-details-row">
+                        <div class="dashboard-col col-7">
+                            <div class="detail-card">
+                                <h3>Defects by Classification</h3>
+                                <div class="defect-categories">
+                                    <div class="defect-category-row">
+                                        <div class="category-info">
+                                            <span class="category-dot bg-danger"></span>
+                                            <span class="category-name">Security (Exploits & Credentials)</span>
+                                            <span class="category-badge count-danger" id="badge-cat-security">3</span>
+                                        </div>
+                                        <div class="progress-track"><div class="progress-bar bg-danger" id="bar-cat-security" style="width: 60%"></div></div>
+                                    </div>
+                                    <div class="defect-category-row">
+                                        <div class="category-info">
+                                            <span class="category-dot bg-warning"></span>
+                                            <span class="category-name">Bugs (Logic & Race Conditions)</span>
+                                            <span class="category-badge count-warning" id="badge-cat-bug">2</span>
+                                        </div>
+                                        <div class="progress-track"><div class="progress-bar bg-warning" id="bar-cat-bug" style="width: 40%"></div></div>
+                                    </div>
+                                    <div class="defect-category-row">
+                                        <div class="category-info">
+                                            <span class="category-dot bg-teal"></span>
+                                            <span class="category-name">Performance (Memory Leaks & Event Blocks)</span>
+                                            <span class="category-badge count-teal" id="badge-cat-performance">2</span>
+                                        </div>
+                                        <div class="progress-track"><div class="progress-bar bg-teal" id="bar-cat-performance" style="width: 40%"></div></div>
+                                    </div>
+                                    <div class="defect-category-row">
+                                        <div class="category-info">
+                                            <span class="category-dot bg-indigo"></span>
+                                            <span class="category-name">Code Smells & Formatting Quality</span>
+                                            <span class="category-badge count-indigo" id="badge-cat-style">1</span>
+                                        </div>
+                                        <div class="progress-track"><div class="progress-bar bg-indigo" id="bar-cat-style" style="width: 20%"></div></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-col col-5">
+                            <div class="detail-card">
+                                <h3>Active Repository</h3>
+                                <div class="active-repo-box">
+                                    <div class="repo-meta-row">
+                                        <span class="meta-label">Name</span>
+                                        <span class="meta-value text-glow" id="txt-active-repo-name">securpay_express</span>
+                                    </div>
+                                    <div class="repo-meta-row">
+                                        <span class="meta-label">Total Files Analyzed</span>
+                                        <span class="meta-value" id="txt-active-repo-files">1</span>
+                                    </div>
+                                    <div class="repo-meta-row">
+                                        <span class="meta-label">Violations Dense Level</span>
+                                        <span class="meta-value text-red" id="txt-active-repo-density">Critical</span>
+                                    </div>
+                                    <div class="repo-action-footer">
+                                        <button class="btn btn-primary btn-full" onclick="appState.setActiveTab('workspace')">Open Reviews in Editor</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: CODE REVIEWER PORTAL -->
+            <section class="tab-content" id="tab-scanner">
+                <div class="section-header">
+                    <h1>Code Scanner Portal</h1>
+                    <p>Submit Pull Requests, folder directories, or paste raw git diffs for automated reviews.</p>
+                </div>
+
+                <div class="scanner-wrapper">
+                    <!-- Scanner Menu -->
+                    <div class="scanner-tabs">
+                        <button class="scanner-tab-btn active" data-scan-mode="github">
+                            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                            GitHub Pull Request
+                        </button>
+                        <button class="scanner-tab-btn" data-scan-mode="local">
+                            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                            Local Workspace Folder
+                        </button>
+                        <button class="scanner-tab-btn" data-scan-mode="diff">
+                            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="3" x2="8" y2="21"></line><line x1="16" y1="3" x2="14" y2="21"></line></svg>
+                            Paste Unified Diff
+                        </button>
+                    </div>
+
+                    <!-- Scanner Containers -->
+                    <div class="scanner-panels">
+                        <!-- Panel: GitHub PR -->
+                        <div class="scanner-panel active" id="scan-panel-github">
+                            <div class="input-group">
+                                <label for="input-github-url">GitHub Pull Request URL</label>
+                                <input type="url" id="input-github-url" placeholder="https://github.com/owner/repository/pull/12">
+                                <small class="field-hint">Fetch changed files, diff metadata, and run AI review. Enters inline PR review comments when GitHub PAT is set in settings.</small>
+                            </div>
+                            <div class="option-row">
+                                <label class="checkbox-container">
+                                    <input type="checkbox" id="check-post-comments">
+                                    <span class="checkmark"></span>
+                                    Automatically post findings back to the GitHub PR as inline comments
+                                </label>
+                            </div>
+                            <div class="panel-action">
+                                <button class="btn btn-primary" id="btn-run-github-scan">Fetch & Run Review</button>
+                            </div>
+                        </div>
+
+                        <!-- Panel: Local Path -->
+                        <div class="scanner-panel" id="scan-panel-local">
+                            <div class="input-group">
+                                <label for="input-local-path">Local Absolute Directory Path</label>
+                                <input type="text" id="input-local-path" placeholder="C:\Users\Username\Projects\MyApp">
+                                <small class="field-hint">Scan files recursively inside folder. Auto-skips vendor modules like node_modules and .venv.</small>
+                            </div>
+                            <div class="input-group">
+                                <label>Target File Extensions</label>
+                                <div class="checkbox-grid">
+                                    <label class="checkbox-container"><input type="checkbox" value=".py" checked><span class="checkmark"></span>Python (.py)</label>
+                                    <label class="checkbox-container"><input type="checkbox" value=".js" checked><span class="checkmark"></span>JavaScript (.js, .jsx)</label>
+                                    <label class="checkbox-container"><input type="checkbox" value=".go" checked><span class="checkmark"></span>Go (.go)</label>
+                                    <label class="checkbox-container"><input type="checkbox" value=".ts" checked><span class="checkmark"></span>TypeScript (.ts, .tsx)</label>
+                                </div>
+                            </div>
+                            <div class="panel-action">
+                                <button class="btn btn-primary" id="btn-run-local-scan">Scan Workspace</button>
+                            </div>
+                        </div>
+
+                        <!-- Panel: Raw Diff -->
+                        <div class="scanner-panel" id="scan-panel-diff">
+                            <div class="input-group">
+                                <label for="input-diff-name">Snippet/Feature Label Name</label>
+                                <input type="text" id="input-diff-name" value="feature-payment-fix.diff">
+                            </div>
+                            <div class="input-group">
+                                <label for="input-diff-content">Paste Raw Git Patch / Unified Diff</label>
+                                <textarea id="input-diff-content" rows="12" class="code-font" placeholder="diff --git a/app.py b/app.py
+index a5d3e21..e8d2e4a 100644
+--- a/app.py
++++ b/app.py
+@@ -10,3 +10,3 @@
+-query = 'SELECT * FROM users WHERE id = ' + user_id
++query = 'SELECT * FROM users WHERE id = ?'"></textarea>
+                            </div>
+                            <div class="panel-action">
+                                <button class="btn btn-primary" id="btn-run-diff-scan">Analyze Unified Diff</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: MOCK SANDBOX DEMO -->
+            <section class="tab-content" id="tab-sandbox">
+                <div class="section-header">
+                    <h1>Mock PR Sandbox</h1>
+                    <p>Select a pre-configured engineering repository loaded with realistic system defects and launch a live simulated review trace.</p>
+                </div>
+
+                <div class="sandbox-grid" id="sandbox-projects-container">
+                    <!-- Loaded dynamically via js -->
+                </div>
+
+                <!-- Sandbox Live Terminal Screen -->
+                <div class="terminal-overlay" id="sandbox-terminal-overlay" style="display: none;">
+                    <div class="terminal-box">
+                        <div class="terminal-header">
+                            <div class="terminal-dots">
+                                <span class="dot dot-red"></span>
+                                <span class="dot dot-yellow"></span>
+                                <span class="dot dot-green"></span>
+                            </div>
+                            <div class="terminal-title">AI reviewer scanner engine trace</div>
+                        </div>
+                        <div class="terminal-body code-font" id="sandbox-terminal-logs">
+                            <!-- Streamed logs loaded dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 4: CODE REVIEW EDITOR WORKSPACE -->
+            <section class="tab-content" id="tab-workspace">
+                <div class="workspace-layout">
+                    <!-- Left Sidebar: File Tree -->
+                    <aside class="workspace-files">
+                        <div class="workspace-files-header">
+                            <h3>Workspace Files</h3>
+                            <span class="file-count-badge" id="txt-file-count-badge">0 Files</span>
+                        </div>
+                        <ul class="file-list-tree" id="file-list-tree-container">
+                            <!-- Files loaded dynamically -->
+                        </ul>
+                    </aside>
+
+                    <!-- Center Panel: Syntax highlighted Code Viewer with Annotations -->
+                    <section class="workspace-viewer">
+                        <div class="viewer-header">
+                            <div class="active-file-meta">
+                                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                                <span id="txt-active-file-title">select_a_file_from_the_tree.js</span>
+                            </div>
+                            <div class="viewer-actions">
+                                <button class="btn btn-secondary btn-sm" id="btn-toggle-chat-drawer">
+                                    <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                                    Ask AI Assistant
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="code-view-viewport" id="code-viewer-viewport-container">
+                            <!-- Lines and inline items generated dynamically by diff-viewer.js -->
+                            <div class="viewer-empty-placeholder">
+                                <svg viewBox="0 0 24 24" width="48" height="48" stroke="currentColor" stroke-width="1.5" fill="none">
+                                    <polyline points="16 18 22 12 16 6"></polyline>
+                                    <polyline points="8 6 2 12 8 18"></polyline>
+                                </svg>
+                                <h4>No File Loaded</h4>
+                                <p>Select an item in the file list sidebar to inspect code lines and AI-suggested patches.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Right Panel: Collapsible AI Chat Drawer -->
+                    <aside class="workspace-chat-drawer" id="workspace-chat-drawer-container">
+                        <div class="chat-drawer-header">
+                            <div class="chat-title">
+                                <h3>AI Assistant Chat</h3>
+                                <span>Dynamic file discussion thread</span>
+                            </div>
+                            <button class="chat-close-btn" id="btn-close-chat-drawer">&times;</button>
+                        </div>
+                        
+                        <div class="chat-messages-container" id="chat-messages-container-box">
+                            <!-- Messages stream -->
+                            <div class="chat-welcome-prompt">
+                                <p>🤖 Hello! I am your AI review assistant. You can ask me custom questions about this file.</p>
+                                <small>E.g. "Can you write tests for this function?" or "Why does this line leak memory?"</small>
+                            </div>
+                        </div>
+
+                        <div class="chat-input-wrapper">
+                            <textarea id="chat-user-prompt" placeholder="Ask follow-up questions about this file..." rows="2"></textarea>
+                            <button class="btn btn-primary btn-icon" id="btn-send-chat">
+                                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                            </button>
+                        </div>
+                    </aside>
+                </div>
+            </section>
+
+            <!-- TAB 5: SYSTEM CONFIG SETTINGS -->
+            <section class="tab-content" id="tab-settings">
+                <div class="section-header">
+                    <h1>System Configuration</h1>
+                    <p>Set credentials and review tolerances. Keys are stored safely in-memory or loaded from your local dotenv context.</p>
+                </div>
+
+                <div class="settings-box">
+                    <div class="settings-card">
+                        <h3>Google Gemini API Credentials</h3>
+                        <div class="input-group">
+                            <label for="settings-gemini-key">Google Gemini API Key</label>
+                            <input type="password" id="settings-gemini-key" placeholder="AIStudio Key (starts with AIzaSy...)">
+                            <small class="field-hint">Get a free key from <a href="https://aistudio.google.com/" target="_blank" class="glow-link">Google AI Studio</a>. Enables live code review and AI Assistant conversations.</small>
+                        </div>
+                        <div class="input-group">
+                            <label for="settings-gemini-model">Preferred Analysis Model</label>
+                            <select id="settings-gemini-model">
+                                <option value="gemini-1.5-flash">Gemini 1.5 Flash (Recommended - Fastest)</option>
+                                <option value="gemini-1.5-pro">Gemini 1.5 Pro (Extremely thorough code review)</option>
+                                <option value="gemini-2.0-flash">Gemini 2.0 Flash (Experimental)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="settings-card">
+                        <h3>GitHub REST API Integrations</h3>
+                        <div class="input-group">
+                            <label for="settings-github-pat">Personal Access Token (PAT)</label>
+                            <input type="password" id="settings-github-pat" placeholder="GitHub Access Token (ghp_...)">
+                            <small class="field-hint">Required only if you wish the AI to write review comments automatically back to your repository pull requests.</small>
+                        </div>
+                    </div>
+
+                    <div class="settings-action">
+                        <button class="btn btn-primary" id="btn-save-settings">Save Configuration</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Floating Global Alert Notifications -->
+    <div class="notification-container" id="toast-container"></div>
+
+    <!-- Core App Logic Scripts -->
+    <script src="/js/diff-viewer.js"></script>
+    <script src="/js/app.js"></script>
+</body>
+</html>
